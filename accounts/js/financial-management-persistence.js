@@ -12,6 +12,7 @@
   let busy = false;
   const today = () => new Date().toISOString().slice(0,10);
   const dateText = v => v ? new Date(v + 'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+  const transactionDateText = v => { const value=String(v||'').trim(); if(!value || value==='—') return '—'; return /^\d{4}-\d{2}-\d{2}$/.test(value) ? dateText(value) : value; };
   const n = v => Number(v || 0);
   const fmt = v => money(n(v));
   const isPersonal = x => x.advance_type === 'Personal Advance / Director Loan';
@@ -232,7 +233,7 @@
 
   // Unified register: transaction rows are sourced from persisted Financial Management data.
   window.renderTransactions = function() {
-    const rows=transactions.map(t=>`<tr><td>${esc(t.date)}</td><td><div class="main-text">${esc(t.name)}</div></td><td>${esc(t.type)}</td><td>${esc(t.ref)}</td><td class="${n(t.amount)>=0?'positive':'negative'}"><b>${n(t.amount)>=0?'+':'−'}${fmt(Math.abs(n(t.amount)))}</b></td></tr>`).join('');
+    const rows=transactions.map(t=>`<tr><td>${esc(transactionDateText(t.date))}</td><td><div class="main-text">${esc(t.name)}</div></td><td>${esc(t.type)}</td><td>${esc(t.ref)}</td><td class="${n(t.amount)>=0?'positive':'negative'}"><b>${n(t.amount)>=0?'+':'−'}${fmt(Math.abs(n(t.amount)))}</b></td></tr>`).join('');
     return `<div class="page-head"><div><h2>Transactions</h2><p>Unified view of recorded financial activity.</p></div><button class="btn btn-light" onclick="toast('Transaction export is planned in the prototype.')">⇩ Export</button></div>${rows?table(['Date','Description','Transaction Type','Reference','Amount'],rows):'<div class="empty-state">No financial transactions recorded.</div>'}`;
   };
 
@@ -241,7 +242,7 @@
     const capital=fundRows.reduce((s,x)=>s+n(x.amount),0);
     const expenseTotal=(typeof expenses!=='undefined'?expenses:[]).reduce((s,x)=>s+n(x.amount)+n(x.gst),0);
     const receiptTotal=bankRows.filter(x=>x.transaction_type==='Credit'&&/client receipt/i.test(x.description||'')).reduce((s,x)=>s+n(x.amount),0);
-    const recent=transactions.slice(0,6).map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.name)}</td><td>${esc(t.type)}</td><td class="${n(t.amount)>=0?'positive':'negative'}">${n(t.amount)>=0?'+':'−'}${fmt(Math.abs(n(t.amount)))}</td></tr>`).join('');
+    const recent=transactions.slice(0,6).map(t=>`<tr><td>${esc(transactionDateText(t.date))}</td><td>${esc(t.name)}</td><td>${esc(t.type)}</td><td class="${n(t.amount)>=0?'positive':'negative'}">${n(t.amount)>=0?'+':'−'}${fmt(Math.abs(n(t.amount)))}</td></tr>`).join('');
     return `<div class="page-head"><div><h2>Financial Overview</h2><p>Financial activity from recorded Accounts transactions.</p></div><button class="btn btn-light" onclick="refreshFinancialManagement()">↻ Refresh</button></div>
       <div class="summary-grid">${dashboardCard('Net Recorded Bank Movement',fmt(bankNet))}${dashboardCard('Shareholder Capital',fmt(capital))}${dashboardCard('Expenses Recorded',fmt(expenseTotal))}${dashboardCard('Client Receipts',fmt(receiptTotal))}</div>
       <div class="panel-grid"><section class="panel dashboard-panel recent-transactions-panel"><div class="panel-header"><h3>Recent Transactions</h3><button class="action-link" onclick="setPage('Transactions')">View all →</button></div><div class="panel-body">${recent?table(['Date','Description','Type','Amount'],recent):'<div class="empty-state">No recorded transactions yet.</div>'}</div></section>
