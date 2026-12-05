@@ -1597,6 +1597,34 @@ body.action-items-list-standard .action-summary .summary-card:nth-child(6) { bac
 }
 </style>
   <link rel="stylesheet" href="css/admin-navigation.css?v=1">
+
+<style id="action-items-header-alignment-fix-v1">
+/* Match the logo and primary-menu alignment used by Profiles Management. */
+body.action-items-list-standard .admin-header .admin-container.admin-nav{
+  width:calc(100% - 8px) !important;
+  max-width:none !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  gap:24px !important;
+}
+body.action-items-list-standard .admin-header .admin-brand{
+  flex:0 0 190px !important;
+  width:190px !important;
+  min-width:190px !important;
+  margin:0 !important;
+}
+body.action-items-list-standard .admin-header .admin-brand img{
+  width:auto !important;
+  max-width:190px !important;
+  max-height:48px !important;
+  height:48px !important;
+  object-fit:contain !important;
+}
+@media(max-width:1100px){
+  body.action-items-list-standard .admin-header .admin-container.admin-nav{width:calc(100% - 28px) !important;gap:12px !important;}
+  body.action-items-list-standard .admin-header .admin-brand{flex:0 0 auto !important;width:auto !important;min-width:0 !important;}
+}
+</style>
 </head>
 <body class="admin-app-page action-items-list-standard admin-single-level-navigation">
 <header class="admin-header"><div class="admin-container admin-nav">
