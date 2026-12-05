@@ -1,15 +1,6 @@
 <!DOCTYPE html>
 
 <html lang="en"><head>
-  <style id="admin-single-level-navigation-preload">
-    /* Hide the obsolete two-tier menu before first paint. The shared
-       navigation initializer reveals the section menu after moving it. */
-    .admin-header .admin-main-nav { display: none !important; }
-    .admin-header .admin-section-nav { visibility: hidden !important; }
-    body.admin-single-level-navigation .admin-header .admin-section-nav {
-      visibility: visible !important;
-    }
-  </style>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="noindex,nofollow,noarchive" name="robots"/><title>Projects / Areas | Navodix Careers Admin</title><link href="../assets/images/favicon.png" rel="icon"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
 <style id="navodix-ui-standard-v20-embedded">
 /*
@@ -1914,19 +1905,19 @@ body.modal-open { overflow: hidden; }
 }
 
 /* Final Admin module navigation: Jobs, Applications, and expandable Master Data */
-.admin-section-nav {
+.admin-primary-nav {
   background: #FFFFFF;
   border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 80px;
   z-index: 990;
 }
-.admin-section-nav-inner {
+.admin-primary-nav-inner {
   display: flex;
   align-items: center;
   min-height: 52px;
 }
-.admin-section-nav-link {
+.admin-primary-nav-link {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -1939,25 +1930,25 @@ body.modal-open { overflow: hidden; }
   border-bottom: 2px solid transparent;
   text-decoration: none;
 }
-.admin-section-nav-link:hover { color: var(--blue-primary); background: #F8FAFC; }
-.admin-section-nav-link.active { color: var(--blue-primary); border-bottom-color: var(--blue-primary); }
+.admin-primary-nav-link:hover { color: var(--blue-primary); background: #F8FAFC; }
+.admin-primary-nav-link.active { color: var(--blue-primary); border-bottom-color: var(--blue-primary); }
 
 /* Master Data dropdown */
-.admin-section-nav-dropdown {
+.admin-primary-nav-dropdown {
   position: relative;
   height: 52px;
 }
-.admin-section-nav-dropdown > summary {
+.admin-primary-nav-dropdown > summary {
   list-style: none;
   cursor: pointer;
 }
-.admin-section-nav-dropdown > summary::-webkit-details-marker { display: none; }
-.admin-section-nav-dropdown > summary .master-data-chevron {
+.admin-primary-nav-dropdown > summary::-webkit-details-marker { display: none; }
+.admin-primary-nav-dropdown > summary .master-data-chevron {
   margin-left: 2px;
   font-size: 10px;
   transition: transform .18s ease;
 }
-.admin-section-nav-dropdown[open] > summary .master-data-chevron {
+.admin-primary-nav-dropdown[open] > summary .master-data-chevron {
   transform: rotate(180deg);
 }
 .master-data-menu {
@@ -1994,12 +1985,12 @@ body.modal-open { overflow: hidden; }
 .admin-subnav { display:none !important; }
 .master-tabs { display:none !important; }
 @media (max-width: 1050px) {
-  .admin-section-nav { top: 114px; }
+  .admin-primary-nav { top: 114px; }
 }
 @media (max-width: 700px) {
-  .admin-section-nav { top: 72px; overflow: visible; }
-  .admin-section-nav-inner { width:max-content; min-width:100%; }
-  .admin-section-nav-link { padding:0 14px; }
+  .admin-primary-nav { top: 72px; overflow: visible; }
+  .admin-primary-nav-inner { width:max-content; min-width:100%; }
+  .admin-primary-nav-link { padding:0 14px; }
   .master-data-menu {
     position: fixed;
     left: 14px;
@@ -2855,22 +2846,22 @@ body.modal-open { overflow: hidden; }
 
 /* v20: Main-site-style admin navigation — text-only menu items */
 .admin-main-nav-link,
-.admin-section-nav-link {
+.admin-primary-nav-link {
   text-decoration: none;
 }
 
 .admin-main-nav-link:hover,
-.admin-section-nav-link:hover {
+.admin-primary-nav-link:hover {
   background: transparent;
 }
 
-.admin-section-nav-link.active {
+.admin-primary-nav-link.active {
   background: transparent;
   color: var(--blue-primary);
   border-bottom-color: var(--blue-primary);
 }
 
-.admin-section-nav-dropdown > summary.admin-section-nav-link {
+.admin-primary-nav-dropdown > summary.admin-primary-nav-link {
   list-style: none;
 }
 
@@ -5341,7 +5332,7 @@ body.admin-app-page { font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
 </style>
 <style id="applications-menu-standard-v27">
 /* Exact finalized Admin Menu Standard copied from approved Profiles page. */
-.admin-header{position:sticky;top:0;z-index:1000;background:#FFF;border-bottom:1px solid #D7E1ED;box-shadow:0 2px 10px rgba(25,55,90,.06);height:56px!important;min-height:56px!important}.admin-header .admin-container,.admin-section-nav-inner,.admin-main>.admin-container{width:calc(100% - 40px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}.admin-header .admin-container{height:56px!important}.admin-nav{height:56px!important;min-height:56px!important;display:flex;align-items:center;gap:20px!important}.admin-brand{display:flex;align-items:center;flex:0 0 auto;height:56px!important}.admin-brand img{display:block;width:auto!important;height:48px!important;max-width:215px;max-height:48px;object-fit:contain}.admin-main-nav{display:flex;align-items:stretch;height:56px!important;gap:5px;flex:1 1 auto;min-width:0}.admin-main-nav-link{position:relative;display:flex;align-items:center;height:56px!important;min-height:56px!important;padding:0 15px!important;border-radius:0 0 8px 8px!important;color:#4A5D73;font-size:12px;font-weight:600;white-space:nowrap;text-decoration:none}.admin-main-nav-link:hover{background:#F1F6FC;color:#173F78}.admin-main-nav-link.active{background:#EAF3FF;color:#0B55B5;font-weight:700}.admin-main-nav-link.disabled{cursor:default}.admin-main-nav-link.active:after{content:"";position:absolute;left:15px;right:15px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#2878E8}.admin-nav-right{display:flex;align-items:center;gap:10px;margin-left:auto;height:56px!important}.admin-user{font-size:11px;color:#435A72;font-weight:400;white-space:nowrap}.admin-nav-right #logoutButton{height:36px!important;min-height:36px!important;min-width:96px;padding:0 13px!important;border:1px solid #B8CBE0!important;border-radius:8px!important;background:#F7FAFE!important;color:#173F78!important;font-size:12px!important;font-weight:600!important;box-shadow:none!important}.admin-nav-right #logoutButton:hover{background:#EEF5FC!important;border-color:#9FB6D1!important;color:#173F78!important}.admin-nav-right #logoutButton i{margin-right:7px;font-size:12px}.admin-section-nav{position:sticky;top:56px;z-index:900;background:#F7FAFE;border-bottom:1px solid #D7E1ED;box-shadow:0 1px 5px rgba(25,55,90,.04);overflow:visible;height:52px!important;min-height:52px!important;max-height:52px!important;box-sizing:border-box!important}.admin-section-nav-inner{height:52px!important;min-height:52px!important;max-height:52px!important;display:flex;align-items:center;gap:6px;overflow:visible;box-sizing:border-box!important}.admin-section-nav-link{display:flex!important;align-items:center!important;align-self:center!important;height:34px!important;min-height:34px!important;max-height:34px!important;line-height:34px!important;box-sizing:border-box!important;padding:0 12px!important;border:1px solid transparent;border-radius:7px;color:#4A5D73;font-size:11.5px;font-weight:600;white-space:nowrap;text-decoration:none}.admin-section-nav-link:hover{background:#FFF;border-color:#D5E0EC;color:#173F78}.admin-section-nav-link.active{background:#2878E8!important;border-color:#2878E8!important;color:#FFF!important;box-shadow:0 2px 5px rgba(40,120,232,.18)}.admin-section-nav-dropdown{position:relative;height:34px;display:block}.admin-section-nav-dropdown>summary{list-style:none;cursor:pointer}.admin-section-nav-dropdown>summary::-webkit-details-marker{display:none}.admin-section-nav-dropdown>summary:after{content:"▼";margin-left:7px;font-size:8px;opacity:.72;transition:transform .18s ease}.admin-section-nav-dropdown[open]>summary:after{transform:rotate(180deg)}.master-data-menu{position:absolute;top:calc(100% + 1px);left:0;z-index:1200;min-width:220px;padding:7px;background:#FFF;border:1px solid #D5E0EC;border-radius:0 0 9px 9px;box-shadow:0 12px 28px rgba(16,24,40,.14)}.master-data-menu a,.master-data-menu-action{display:block;width:100%;box-sizing:border-box;padding:9px 12px;border:0;border-radius:7px;background:transparent;color:#4A5D73;font-family:inherit;font-size:11.5px;font-weight:600;white-space:nowrap;text-decoration:none;text-align:left;cursor:pointer}.master-data-menu a:hover,.master-data-menu-action:hover{background:#F1F6FC;color:#173F78}
+.admin-header{position:sticky;top:0;z-index:1000;background:#FFF;border-bottom:1px solid #D7E1ED;box-shadow:0 2px 10px rgba(25,55,90,.06);height:56px!important;min-height:56px!important}.admin-header .admin-container,.admin-primary-nav-inner,.admin-main>.admin-container{width:calc(100% - 40px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}.admin-header .admin-container{height:56px!important}.admin-nav{height:56px!important;min-height:56px!important;display:flex;align-items:center;gap:20px!important}.admin-brand{display:flex;align-items:center;flex:0 0 auto;height:56px!important}.admin-brand img{display:block;width:auto!important;height:48px!important;max-width:215px;max-height:48px;object-fit:contain}.admin-main-nav{display:flex;align-items:stretch;height:56px!important;gap:5px;flex:1 1 auto;min-width:0}.admin-main-nav-link{position:relative;display:flex;align-items:center;height:56px!important;min-height:56px!important;padding:0 15px!important;border-radius:0 0 8px 8px!important;color:#4A5D73;font-size:12px;font-weight:600;white-space:nowrap;text-decoration:none}.admin-main-nav-link:hover{background:#F1F6FC;color:#173F78}.admin-main-nav-link.active{background:#EAF3FF;color:#0B55B5;font-weight:700}.admin-main-nav-link.disabled{cursor:default}.admin-main-nav-link.active:after{content:"";position:absolute;left:15px;right:15px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#2878E8}.admin-nav-right{display:flex;align-items:center;gap:10px;margin-left:auto;height:56px!important}.admin-user{font-size:11px;color:#435A72;font-weight:400;white-space:nowrap}.admin-nav-right #logoutButton{height:36px!important;min-height:36px!important;min-width:96px;padding:0 13px!important;border:1px solid #B8CBE0!important;border-radius:8px!important;background:#F7FAFE!important;color:#173F78!important;font-size:12px!important;font-weight:600!important;box-shadow:none!important}.admin-nav-right #logoutButton:hover{background:#EEF5FC!important;border-color:#9FB6D1!important;color:#173F78!important}.admin-nav-right #logoutButton i{margin-right:7px;font-size:12px}.admin-primary-nav{position:sticky;top:56px;z-index:900;background:#F7FAFE;border-bottom:1px solid #D7E1ED;box-shadow:0 1px 5px rgba(25,55,90,.04);overflow:visible;height:52px!important;min-height:52px!important;max-height:52px!important;box-sizing:border-box!important}.admin-primary-nav-inner{height:52px!important;min-height:52px!important;max-height:52px!important;display:flex;align-items:center;gap:6px;overflow:visible;box-sizing:border-box!important}.admin-primary-nav-link{display:flex!important;align-items:center!important;align-self:center!important;height:34px!important;min-height:34px!important;max-height:34px!important;line-height:34px!important;box-sizing:border-box!important;padding:0 12px!important;border:1px solid transparent;border-radius:7px;color:#4A5D73;font-size:11.5px;font-weight:600;white-space:nowrap;text-decoration:none}.admin-primary-nav-link:hover{background:#FFF;border-color:#D5E0EC;color:#173F78}.admin-primary-nav-link.active{background:#2878E8!important;border-color:#2878E8!important;color:#FFF!important;box-shadow:0 2px 5px rgba(40,120,232,.18)}.admin-primary-nav-dropdown{position:relative;height:34px;display:block}.admin-primary-nav-dropdown>summary{list-style:none;cursor:pointer}.admin-primary-nav-dropdown>summary::-webkit-details-marker{display:none}.admin-primary-nav-dropdown>summary:after{content:"▼";margin-left:7px;font-size:8px;opacity:.72;transition:transform .18s ease}.admin-primary-nav-dropdown[open]>summary:after{transform:rotate(180deg)}.master-data-menu{position:absolute;top:calc(100% + 1px);left:0;z-index:1200;min-width:220px;padding:7px;background:#FFF;border:1px solid #D5E0EC;border-radius:0 0 9px 9px;box-shadow:0 12px 28px rgba(16,24,40,.14)}.master-data-menu a,.master-data-menu-action{display:block;width:100%;box-sizing:border-box;padding:9px 12px;border:0;border-radius:7px;background:transparent;color:#4A5D73;font-family:inherit;font-size:11.5px;font-weight:600;white-space:nowrap;text-decoration:none;text-align:left;cursor:pointer}.master-data-menu a:hover,.master-data-menu-action:hover{background:#F1F6FC;color:#173F78}
 </style>
 <style id="master-data-list-standard-v1">
 /* ================================================================
@@ -6270,10 +6261,12 @@ body.admin-app-page .master-card .master-table thead th {
 }
 .master-modal-footer .modal-actions button:hover{filter:brightness(.94)}
 .master-modal-footer .modal-actions button:focus-visible{outline:2px solid #80bdff;outline-offset:2px}
-</style></head>
-<body class="admin-app-page" data-master-custom="projects">
-<header class="admin-header"><div class="admin-container admin-nav"><a class="admin-brand" href="../index.html"><img alt="Navodix IT Solutions" src="../assets/images/logo.png?v=16"/></a><nav class="admin-main-nav"><a class="admin-main-nav-link active" href="recruitment.html?v=16">Recruitment</a><span class="admin-main-nav-link disabled">Employee Management</span></nav><div class="admin-nav-right"><span class="admin-user" id="adminUser"></span><button class="btn btn-outline" id="logoutButton" type="button"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button></div></div></header>
-<nav class="admin-section-nav"><div class="admin-container admin-section-nav-inner"><a class="admin-section-nav-link" href="recruitment.html?v=16">Manage Requirements</a><a class="admin-section-nav-link" href="profiles.html?v=1">Profiles Management</a><a class="admin-section-nav-link" href="applications.html?v=17">Applications</a><details class="admin-section-nav-dropdown"><summary class="admin-section-nav-link active">Master Data</summary><div class="master-data-menu"><a href="clients.html?v=16">Clients</a><a href="job-categories.html?v=16">Job Categories</a><a href="locations.html?v=16">Locations</a><a class="current" href="projects-areas.html?v=30">Projects / Areas</a><a href="action-item-assignees.html?v=30">Action Item Assignees</a><a href="email-notifications.html?v=2" role="menuitem">Email Notifications</a></div></details><a class="admin-section-nav-link" href="user-management.html?v=17">User Management</a><a class="admin-section-nav-link" href="action-items.html?v=30">Action Items</a></div></nav>
+</style>  <link rel="stylesheet" href="css/admin-navigation.css?v=1">
+</head>
+<body class="admin-app-page admin-single-level-navigation" data-master-custom="projects">
+<header class="admin-header"><div class="admin-container admin-nav"><a class="admin-brand" href="../index.html"><img alt="Navodix IT Solutions" src="../assets/images/logo.png?v=16"/></a><nav class="admin-primary-nav"><div class="admin-container admin-primary-nav-inner"><a class="admin-primary-nav-link" href="recruitment.html?v=16">Manage Requirements</a><a class="admin-primary-nav-link" href="profiles.html?v=1">Profiles Management</a><a class="admin-primary-nav-link" href="applications.html?v=17">Applications</a><details class="admin-primary-nav-dropdown"><summary class="admin-primary-nav-link active">Master Data</summary><div class="master-data-menu"><a href="clients.html?v=16">Clients</a><a href="job-categories.html?v=16">Job Categories</a><a href="locations.html?v=16">Locations</a><a class="current" href="projects-areas.html?v=30">Projects / Areas</a><a href="action-item-assignees.html?v=30">Action Item Assignees</a><a href="email-notifications.html?v=2" role="menuitem">Email Notifications</a></div></details><a class="admin-primary-nav-link" href="user-management.html?v=17">User Management</a><a class="admin-primary-nav-link" href="action-items.html?v=30">Action Items</a></div></nav>
+<div class="admin-nav-right"><span class="admin-user" id="adminUser"></span><button class="btn btn-outline" id="logoutButton" type="button"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button></div></div></header>
+
 <main class="admin-main"><div class="admin-container"><div class="admin-page-heading jobs-heading"><div class="jobs-heading-text"><h1>Manage Projects / Areas</h1><span class="jobs-heading-subtitle">Manage projects and operational areas used by Action Items.</span></div></div><div class="admin-message" id="customMasterMessage"></div><div class="master-toolbar"><div class="toolbar-search"><i class="fa-solid fa-magnifying-glass"></i><input id="customMasterSearch" placeholder="Search project or area" type="search"/></div><select id="customMasterStatus"><option value="">All Statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div><div class="master-card"><div class="master-list-heading"><div class="master-list-heading-inline"><h2>Projects / Areas</h2><p>Active and recently managed projects / areas list</p></div><div class="master-list-heading-actions"><button class="btn btn-outline profiles-list-standard-button" id="refreshCustomMaster" type="button"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Refresh</button><button class="btn btn-outline profiles-list-standard-button" id="addCustomMasterButton" type="button"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Add Project / Area</button><button class="btn btn-outline profiles-list-standard-button" id="masterColumnsButton" type="button"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> Columns</button></div><div class="columns-popover hidden" id="masterColumnsPopover"><div class="columns-popover-title">Show / Hide Columns</div></div></div><div class="table-wrap"><table class="master-table"><thead><tr><th>Project / Area Name</th><th>Description</th><th>Created</th><th>Status</th></tr></thead><tbody id="customMasterBody"></tbody></table></div><div class="empty-state hidden" id="customMasterEmpty"><i class="fa-solid fa-diagram-project"></i><h3>No projects / areas found</h3><p>Use “Add Project / Area” to create the first record.</p></div></div></div></main>
 <div aria-hidden="true" class="modal-backdrop hidden" id="customMasterModal"><div aria-modal="true" class="master-modal" role="dialog"><div class="modal-header"><div><span class="section-badge">MASTER DATA</span><h2 id="customMasterTitle">Add Project / Area</h2></div><button class="modal-close" id="closeCustomMaster"><i class="fa-solid fa-xmark"></i></button></div><div class="master-modal-body"><form id="customMasterForm"><input id="customMasterId" type="hidden"/><div class="master-form-grid custom-master-grid"><div class="field-group field-span-2"><label for="customMasterName">Name <span>*</span></label><input id="customMasterName" maxlength="150" placeholder="e.g. ExperentiaHire Portal" required=""/></div><div class="field-group field-span-2"><label for="customMasterDescription">Description</label><textarea id="customMasterDescription" placeholder="Optional description" rows="4"></textarea></div><div class="field-group"><label for="customMasterActive">Status <span>*</span></label><select id="customMasterActive"><option value="true">Active</option><option value="false">Inactive</option></select></div></div></form></div><div class="master-modal-footer"><div class="admin-message" id="customMasterFormMessage"></div><div class="modal-actions"><button class="btn btn-primary" id="cancelCustomMaster" type="button"><i aria-hidden="true" class="fa-solid fa-ban"></i> Cancel</button><button class="btn btn-primary" form="customMasterForm" id="saveCustomMaster" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save</button></div></div></div></div>
 <div aria-hidden="true" class="modal-backdrop hidden" id="customMasterDiscardModal" style="z-index:10020">
@@ -6295,7 +6288,7 @@ body.admin-app-page .master-card .master-table thead th {
 </div>
 </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js?v=30"></script><script src="js/supabase-client.js?v=30"></script><script src="js/auth.js?v=31"></script><script src="js/custom-master.js?v=38"></script><script src="js/navigation.js?v=33"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js?v=30"></script><script src="js/supabase-client.js?v=30"></script><script src="js/auth.js?v=31"></script><script src="js/custom-master.js?v=38"></script><script src="js/navigation.js?v=35"></script>
 <script id="navodix-master-columns-toggle-v1">
 (function(){
  const card=document.querySelector('.master-card'); if(!card)return;
