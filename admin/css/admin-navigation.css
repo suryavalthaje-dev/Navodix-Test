@@ -1,0 +1,137 @@
+body.admin-single-level-navigation .admin-header{
+          position:sticky!important;top:0!important;z-index:1000!important;
+          background:#FFFFFF!important;border-bottom:1px solid #D8E1EC!important;
+        }
+        body.admin-single-level-navigation .admin-nav{
+          width:calc(100% - 24px)!important;max-width:none!important;
+          min-height:68px!important;height:auto!important;
+          display:flex!important;align-items:center!important;gap:12px!important;
+        }
+        body.admin-single-level-navigation .admin-brand{
+          flex:0 0 auto!important;display:flex!important;align-items:center!important;
+          height:68px!important;
+        }
+        body.admin-single-level-navigation .admin-brand img{
+          display:block!important;width:auto!important;max-width:190px!important;
+          max-height:54px!important;height:auto!important;object-fit:contain!important;
+        }
+        body.admin-single-level-navigation .admin-main-nav{display:none!important}
+        body.admin-single-level-navigation .admin-primary-nav{
+          position:static!important;inset:auto!important;top:auto!important;
+          z-index:auto!important;flex:1 1 auto!important;min-width:0!important;
+          width:auto!important;height:68px!important;min-height:68px!important;
+          margin:0!important;padding:0!important;display:block!important;
+          overflow:visible!important;background:transparent!important;
+          border:0!important;box-shadow:none!important;
+        }
+        body.admin-single-level-navigation .admin-primary-nav-inner{
+          width:auto!important;max-width:none!important;height:68px!important;
+          min-height:68px!important;margin:0!important;padding:0!important;
+          display:flex!important;align-items:center!important;gap:2px!important;
+          overflow:visible!important;white-space:nowrap!important;
+        }
+        body.admin-single-level-navigation .admin-primary-nav-link{
+          display:inline-flex!important;align-items:center!important;
+          height:44px!important;min-height:44px!important;max-height:44px!important;
+          padding:0 12px!important;margin:0!important;
+          border:0!important;border-bottom:2px solid transparent!important;
+          border-radius:7px!important;background:transparent!important;
+          color:#29415E!important;font-size:12px!important;font-weight:600!important;
+          line-height:normal!important;white-space:nowrap!important;box-shadow:none!important;
+        }
+        body.admin-single-level-navigation .admin-primary-nav-link:hover{
+          color:#0B55B5!important;background:#F1F6FC!important;
+        }
+        body.admin-single-level-navigation .admin-primary-nav-link.active{
+          color:#0B55B5!important;background:#EAF3FF!important;
+          border-bottom-color:#2878E8!important;box-shadow:none!important;
+        }
+        body.admin-single-level-navigation .admin-primary-nav-dropdown{
+          position:relative!important;display:block!important;height:44px!important;min-height:44px!important;
+        }
+        body.admin-single-level-navigation .admin-primary-nav-dropdown>summary{
+          height:44px!important;min-height:44px!important;cursor:pointer!important;
+        }
+        body.admin-single-level-navigation .admin-primary-nav-dropdown[open]{z-index:1200!important}
+        body.admin-single-level-navigation .master-data-menu{
+          position:absolute!important;top:calc(100% + 2px)!important;left:0!important;z-index:1300!important;
+          min-width:220px!important;background:#FFFFFF!important;border:1px solid #D5E0EC!important;
+          border-radius:0 0 9px 9px!important;box-shadow:0 12px 28px rgba(16,24,40,.14)!important;
+        }
+        body.admin-single-level-navigation .admin-nav-right{
+          flex:0 0 auto!important;display:flex!important;align-items:center!important;
+          gap:10px!important;margin-left:auto!important;height:68px!important;
+        }
+        body.admin-single-level-navigation .admin-user{display:none!important}
+        body.admin-single-level-navigation .admin-go-accounts-button{
+          display:inline-flex!important;align-items:center!important;justify-content:center!important;
+          min-height:36px!important;padding:8px 14px!important;border:0!important;border-radius:7px!important;
+          background:linear-gradient(100deg,#087f83,#075d66)!important;color:#fff!important;
+          text-decoration:none!important;font-size:12px!important;font-weight:700!important;white-space:nowrap!important;
+          box-shadow:0 4px 10px #075d6626!important;transition:filter .15s,transform .15s!important;
+        }
+        body.admin-single-level-navigation .admin-go-accounts-button:hover{filter:brightness(1.06)!important;color:#fff!important}
+        body.admin-single-level-navigation .admin-go-accounts-button:active{transform:translateY(1px)!important}
+        body.admin-single-level-navigation .admin-header-user-name{
+          display:block!important;flex:0 1 auto!important;min-width:0!important;max-width:min(32vw,360px)!important;
+          overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+          color:#29415E!important;font-size:12px!important;font-weight:650!important;line-height:1.3!important;
+        }
+        body.admin-single-level-navigation .admin-profile-menu-wrap{position:relative!important;display:flex!important;align-items:center!important;flex:0 0 auto!important}
+        body.admin-single-level-navigation .admin-top-avatar{
+          width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;
+          display:grid!important;place-items:center!important;border:1px solid #ffffff70!important;border-radius:50%!important;
+          background:#dceff5!important;color:#0b526d!important;font-size:12px!important;font-weight:800!important;cursor:pointer!important;
+        }
+        body.admin-single-level-navigation .admin-top-avatar:hover,
+        body.admin-single-level-navigation .admin-top-avatar[aria-expanded="true"]{box-shadow:0 0 0 3px #ffffff30!important}
+        body.admin-single-level-navigation .admin-profile-menu{
+          position:absolute!important;right:0!important;top:46px!important;z-index:1500!important;display:none!important;
+          min-width:210px!important;padding:8px!important;background:#fff!important;border:1px solid #dce5ed!important;
+          border-radius:8px!important;box-shadow:0 12px 30px #061f3d30!important;color:#173653!important;
+        }
+        body.admin-single-level-navigation .admin-profile-menu.show{display:block!important}
+        body.admin-single-level-navigation .admin-profile-menu-name{
+          padding:8px 10px 10px!important;font-size:12px!important;font-weight:700!important;overflow-wrap:anywhere!important;
+          border-bottom:1px solid #e7edf1!important;color:#173653!important;
+        }
+        body.admin-single-level-navigation .admin-profile-menu #logoutButton.admin-profile-menu-logout{
+          width:100%!important;min-width:0!important;min-height:36px!important;height:36px!important;
+          display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+          padding:8px 10px!important;margin:4px 0 0!important;border:1px solid #b8cce8!important;border-radius:8px!important;
+          background:#fff!important;color:#0b55b5!important;text-align:center!important;font-family:inherit!important;
+          font-size:12px!important;font-weight:500!important;line-height:1!important;box-shadow:none!important;cursor:pointer!important;
+        }
+        body.admin-single-level-navigation .admin-profile-menu #logoutButton.admin-profile-menu-logout:hover{
+          background:#f5f9ff!important;border-color:#b8cce8!important;color:#0b55b5!important;box-shadow:none!important;
+        }
+        body.admin-single-level-navigation .admin-profile-menu #logoutButton .admin-profile-logout-icon{
+          display:block!important;width:15px!important;height:15px!important;flex:0 0 15px!important;margin:0!important;
+          fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+        }
+        @media(max-width:1100px){
+          body.admin-single-level-navigation .admin-nav{flex-wrap:wrap!important;gap:0 10px!important;padding:5px 0!important}
+          body.admin-single-level-navigation .admin-brand,
+          body.admin-single-level-navigation .admin-nav-right{height:56px!important}
+          body.admin-single-level-navigation .admin-brand img{max-height:46px!important}
+          body.admin-single-level-navigation .admin-primary-nav{
+            order:3!important;flex:1 0 100%!important;width:100%!important;
+            height:48px!important;min-height:48px!important;overflow-x:auto!important;overflow-y:visible!important;
+          }
+          body.admin-single-level-navigation .admin-primary-nav-inner{
+            height:48px!important;min-height:48px!important;width:max-content!important;
+            min-width:100%!important;overflow:visible!important;
+          }
+          body.admin-single-level-navigation .admin-primary-nav-dropdown{height:40px!important}
+          body.admin-single-level-navigation .admin-primary-nav-link,
+          body.admin-single-level-navigation .admin-primary-nav-dropdown>summary{
+            height:40px!important;min-height:40px!important;max-height:40px!important;
+          }
+          body.admin-single-level-navigation .master-data-menu{position:fixed!important;top:112px!important;left:12px!important}
+        }
+        @media(max-width:640px){
+          body.admin-single-level-navigation .admin-user{display:none!important}
+          body.admin-single-level-navigation .admin-brand img{max-width:170px!important}
+          body.admin-single-level-navigation .admin-go-accounts-button{min-height:32px!important;padding:7px 9px!important;font-size:10px!important}
+          body.admin-single-level-navigation .admin-header-user-name{max-width:28vw!important;font-size:11px!important}
+        }
