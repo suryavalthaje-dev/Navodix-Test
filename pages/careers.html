@@ -2644,66 +2644,62 @@ document.getElementById('detailsModalApply').addEventListener('click',()=>{
 
 
 /*
- * Submit Your Profile — Location Master
- * Populate both Current Location and Preferred Location from the existing
- * Supabase Location Master. No hard-coded location values are added here.
+ * Careers forms — Location Master
+ * Use the exact schema maintained by Admin > Locations.
  */
 const profileLocationSelect = document.getElementById('profileLocation');
 const profilePreferredLocationSelect = document.getElementById('profilePreferredLocation');
 
-function getLocationMasterLabel(row){
-  const candidates = [
-    row.name,
-    row.location,
-    row.location_name,
-    row.city,
-    row.title,
-    row.label
-  ];
-  const value = candidates.find(v => typeof v === 'string' && v.trim());
-  return value ? value.trim() : '';
+async function fetchActiveLocationMaster(){
+  const {data,error}=await careersSupabase
+    .from('locations')
+    .select('location_name,is_active,display_order')
+    .eq('is_active',true)
+    .order('display_order',{ascending:true})
+    .order('location_name',{ascending:true});
+  if(error) throw error;
+  return [...new Set((data||[])
+    .map(row=>String(row.location_name||'').trim())
+    .filter(Boolean))];
+}
+
+function fillLocationSelect(select,placeholder,locations){
+  if(!select) return;
+  select.innerHTML='';
+  const first=document.createElement('option');
+  first.value='';
+  first.textContent=placeholder;
+  select.appendChild(first);
+  locations.forEach(location=>{
+    const option=document.createElement('option');
+    option.value=location;
+    option.textContent=location;
+    select.appendChild(option);
+  });
+}
+
+let careersLocationMasterPromise=null;
+async function getCareersLocationMaster(){
+  if(!careersLocationMasterPromise){
+    careersLocationMasterPromise=fetchActiveLocationMaster().catch(error=>{
+      careersLocationMasterPromise=null;
+      throw error;
+    });
+  }
+  return careersLocationMasterPromise;
 }
 
 async function loadProfileLocationMaster(){
   if(!profileLocationSelect || !profilePreferredLocationSelect) return;
-
   try{
-    const {data, error} = await careersSupabase
-      .from('locations')
-      .select('*');
-
-    if(error){
-      throw error;
-    }
-
-    const locations = (data || [])
-      .map(getLocationMasterLabel)
-      .filter(Boolean);
-
-    const uniqueLocations = [...new Set(locations)]
-      .sort((a,b)=>a.localeCompare(b));
-
-    const buildOptions = (select, placeholder) => {
-      select.innerHTML = '';
-      const first = document.createElement('option');
-      first.value = '';
-      first.textContent = placeholder;
-      select.appendChild(first);
-
-      uniqueLocations.forEach(location => {
-        const option = document.createElement('option');
-        option.value = location;
-        option.textContent = location;
-        select.appendChild(option);
-      });
-    };
-
-    buildOptions(profileLocationSelect, 'Select Current Location');
-    buildOptions(profilePreferredLocationSelect, 'Select Preferred Location');
+    const locations=await getCareersLocationMaster();
+    fillLocationSelect(profileLocationSelect,'Select Current Location',locations);
+    fillLocationSelect(profilePreferredLocationSelect,'Select Preferred Location',locations);
+    if(!locations.length) console.warn('Locations master returned no active locations.');
   }catch(error){
-    console.error('Unable to load Location Master:', error);
-    profileLocationSelect.innerHTML = '<option value="">Unable to load locations</option>';
-    profilePreferredLocationSelect.innerHTML = '<option value="">Unable to load locations</option>';
+    console.error('Unable to load active Locations master for profile form:',error);
+    fillLocationSelect(profileLocationSelect,'Unable to load locations',[]);
+    fillLocationSelect(profilePreferredLocationSelect,'Unable to load locations',[]);
   }
 }
 
@@ -2836,21 +2832,14 @@ async function loadReferralLocationMaster(){
   const preferredSelect=document.getElementById('refCandidatePreferredLocation');
   if(!currentSelect || !preferredSelect) return;
   try{
-    const {data,error}=await careersSupabase.from('locations').select('*');
-    if(error) throw error;
-    const values=(data||[]).map(getLocationMasterLabel).filter(Boolean);
-    const unique=[...new Set(values)].sort((a,b)=>a.localeCompare(b));
-    const fill=(select,placeholder)=>{
-      select.innerHTML='';
-      const first=document.createElement('option'); first.value=''; first.textContent=placeholder; select.appendChild(first);
-      unique.forEach(location=>{const option=document.createElement('option');option.value=location;option.textContent=location;select.appendChild(option);});
-    };
-    fill(currentSelect,'Select Current Location');
-    fill(preferredSelect,'Select Preferred Location');
+    const locations=await getCareersLocationMaster();
+    fillLocationSelect(currentSelect,'Select Current Location',locations);
+    fillLocationSelect(preferredSelect,'Select Preferred Location',locations);
+    if(!locations.length) console.warn('Locations master returned no active locations.');
   }catch(error){
-    console.error('Unable to load Location Master for referral:',error);
-    currentSelect.innerHTML='<option value="">Unable to load locations</option>';
-    preferredSelect.innerHTML='<option value="">Unable to load locations</option>';
+    console.error('Unable to load active Locations master for referral form:',error);
+    fillLocationSelect(currentSelect,'Unable to load locations',[]);
+    fillLocationSelect(preferredSelect,'Unable to load locations',[]);
   }
 }
 loadReferralLocationMaster();
